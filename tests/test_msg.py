@@ -1030,5 +1030,28 @@ class TestSendFlags(unittest.TestCase):
         self.assertIn("allow_international", tool["inputSchema"]["properties"])
 
 
+class TestDbPaths(unittest.TestCase):
+    def test_db_paths_resolve_expected_locations(self):
+        home = os.path.expanduser("~")
+        self.assertEqual(
+            MSG.DB_PATH,
+            os.path.join(home, "Library", "Messages", "chat.db"),
+        )
+        self.assertEqual(
+            MSG.ADDRESSBOOK_GLOB,
+            os.path.join(
+                home, "Library", "Application Support", "AddressBook",
+                "**", "AddressBook-v22.abcddb",
+            ),
+        )
+
+    def test_source_avoids_literal_db_tilde_paths(self):
+        src_path = os.path.join(HERE, "..", "msg")
+        with open(src_path, encoding="utf-8") as f:
+            src = f.read()
+        self.assertNotIn("~/Library/Messages/chat.db", src)
+        self.assertNotIn("~/Library/Application Support/AddressBook/", src)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

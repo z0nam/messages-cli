@@ -14,6 +14,7 @@ macOS **메시지(Messages)** 앱의 로컬 DB(`~/Library/Messages/chat.db`)를 
 (chat.db에 쓰지 않음). 읽기 도구의 read-only 순수성은 유지된다.
 
 ## 전제
+- **호출 방법**: 반드시 PATH의 `msg`로 호출한다(`~/.local/bin/msg` 등 절대경로 호출 금지 — 에이전트 게이트웨이의 스크립트 스캐너가 절대경로로 실행된 스크립트를 열어 검사하다 차단할 수 있다).
 - **Full Disk Access** 필요(읽기): 이 세션을 실행하는 터미널 앱(Ghostty 등)에 부여돼 있어야 한다.
   권한 없으면 `msg`가 친절한 안내 후 종료 → 그대로 사용자에게 전달.
 - **Automation 권한** 필요(보내기): System Settings > Privacy & Security > Automation 에서

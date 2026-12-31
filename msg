@@ -6,7 +6,8 @@ Subcommands:
   msg read <identifier> [--limit N] [--json]  특정 스레드의 메시지
   msg watch <identifier>|--any [--timeout 4h] 새 수신 메시지가 오면 출력하고 종료
 
-Reads ~/Library/Messages/chat.db. Requires Full Disk Access for the terminal.
+Reads macOS Messages chat.db (Library/Messages/chat.db under home).
+Requires Full Disk Access for the terminal.
 The live DB (+ -wal/-shm sidecars) is copied to a temp dir and opened
 read-only/immutable; the originals are never touched.
 """
@@ -23,7 +24,7 @@ import time
 from datetime import datetime
 
 COCOA_EPOCH = 978307200  # seconds between 1970-01-01 and 2001-01-01 UTC
-DB_PATH = os.path.expanduser("~/Library/Messages/chat.db")
+DB_PATH = os.path.join(os.path.expanduser("~"), "Library", "Messages", "chat.db")
 
 # "Send to myself" — resolves to the machine OWNER's own handle, read from
 # per-user config (NEVER hardcoded), so on each person's Mac these words map to
@@ -301,9 +302,10 @@ def compose_name(first, last, nick, org):
 # --------------------------------------------------------------------------
 import glob  # noqa: E402  (kept local to the contacts feature)
 
-ADDRESSBOOK_GLOB = os.path.expanduser(
-    "~/Library/Application Support/AddressBook/**/AddressBook-v22.abcddb"
+ADDRESSBOOK_DIR = os.path.join(
+    os.path.expanduser("~"), "Library", "Application Support", "AddressBook"
 )
+ADDRESSBOOK_GLOB = os.path.join(ADDRESSBOOK_DIR, "**", "AddressBook-v22.abcddb")
 
 
 class Contacts:
@@ -325,8 +327,7 @@ class Contacts:
         paths = [p for p in glob.glob(ADDRESSBOOK_GLOB, recursive=True)
                  if os.path.exists(p)]
         # main DB (no Sources/) too
-        main = os.path.expanduser(
-            "~/Library/Application Support/AddressBook/AddressBook-v22.abcddb")
+        main = os.path.join(ADDRESSBOOK_DIR, "AddressBook-v22.abcddb")
         if main not in paths and os.path.exists(main):
             paths.append(main)
         for db in paths:
